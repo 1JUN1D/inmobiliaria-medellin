@@ -1,0 +1,348 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-08T15:53:49.739587+00:00",
+ "title": "Design System: Habitar Propiedad Raíz",
+ "extensions": {
+  "colorMeta": {
+   "azul marino": {
+    "role": "primary",
+    "displayName": "Azul marino",
+    "canonical": "#1D3F8C",
+    "tonalRamp": [
+     "#3A1F12",
+     "#683218",
+     "#9B4218",
+     "#D35113",
+     "#EC6B2C",
+     "#E69974",
+     "#EAC8B8",
+     "#F7F0ED"
+    ]
+   },
+   "azul marino-2": {
+    "role": "primary",
+    "displayName": "Azul marino hover",
+    "canonical": "#173478",
+    "tonalRamp": [
+     "#3A2013",
+     "#663219",
+     "#99431A",
+     "#D05215",
+     "#EA6B2F",
+     "#E59A76",
+     "#EAC9B9",
+     "#F7F0ED"
+    ]
+   },
+   "blanco": {
+    "role": "neutral",
+    "displayName": "Blanco",
+    "canonical": "#FFFFFF",
+    "tonalRamp": [
+     "#262626",
+     "#404040",
+     "#595959",
+     "#737373",
+     "#8C8C8C",
+     "#ADADAD",
+     "#D1D1D1",
+     "#F2F2F2"
+    ]
+   },
+   "gris-calido": {
+    "role": "neutral",
+    "displayName": "Gris cálido",
+    "canonical": "#F2F3F1",
+    "tonalRamp": [
+     "#262825",
+     "#40433C",
+     "#595F54",
+     "#737B6A",
+     "#8C9584",
+     "#ADB2A8",
+     "#D1D3CF",
+     "#F2F3F2"
+    ]
+   },
+   "tinta": {
+    "role": "neutral",
+    "displayName": "Tinta",
+    "canonical": "#0E0F12",
+    "tonalRamp": [
+     "#232529",
+     "#3A3D45",
+     "#505562",
+     "#656C80",
+     "#7F869A",
+     "#A5A9B5",
+     "#CECFD5",
+     "#F2F2F3"
+    ]
+   },
+   "tinta-2": {
+    "role": "neutral",
+    "displayName": "Tinta 2",
+    "canonical": "#4E545E",
+    "tonalRamp": [
+     "#242628",
+     "#3C3F44",
+     "#525860",
+     "#69707D",
+     "#828A96",
+     "#A7ACB3",
+     "#CED0D4",
+     "#F2F2F3"
+    ]
+   },
+   "cianotipo": {
+    "role": "secondary",
+    "displayName": "Cianotipo del mapa",
+    "canonical": "#1D3F8C",
+    "tonalRamp": [
+     "#182135",
+     "#22345D",
+     "#294789",
+     "#2C57BA",
+     "#4571D3",
+     "#839DD7",
+     "#BFCAE4",
+     "#EEF1F6"
+    ]
+   },
+   "cianotipo-profundo": {
+    "role": "secondary",
+    "displayName": "Cianotipo profundo",
+    "canonical": "#173478",
+    "tonalRamp": [
+     "#172035",
+     "#21345E",
+     "#28458B",
+     "#2A55BC",
+     "#436FD5",
+     "#829CD9",
+     "#BEC9E4",
+     "#EEF1F6"
+    ]
+   },
+   "tinta-plano": {
+    "role": "secondary",
+    "displayName": "Tinta de plano",
+    "canonical": "#10265E",
+    "tonalRamp": [
+     "#171F36",
+     "#20325F",
+     "#25438D",
+     "#2651BF",
+     "#406BD9",
+     "#809ADB",
+     "#BDC8E5",
+     "#EEF0F6"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "El h1 del inicio."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "Títulos de sección."
+   },
+   "cifra": {
+    "displayName": "Cifra",
+    "purpose": "m² de las fincas y cifras del inicio, tabulares."
+   },
+   "title": {
+    "displayName": "Title",
+    "purpose": "Nombre del inmueble."
+   },
+   "lead": {
+    "displayName": "Lead",
+    "purpose": "Frase de apoyo."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Texto corrido."
+   }
+  },
+  "shadows": [
+   {
+    "name": "bar",
+    "value": "0 -8px 24px rgba(14,15,18,0.08)",
+    "purpose": "Solo la barra fija del celular, que flota."
+   }
+  ],
+  "motion": [
+   {
+    "name": "ease",
+    "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "purpose": "Entradas y feedback."
+   },
+   {
+    "name": "t-in",
+    "value": "480ms",
+    "purpose": "Paneles y subrayados."
+   },
+   {
+    "name": "t-out",
+    "value": "180ms",
+    "purpose": "Hover y salidas."
+   },
+   {
+    "name": "rise",
+    "value": "800ms, 28px, escalonado 80ms",
+    "purpose": "Entrada de textos por sección."
+   },
+   {
+    "name": "reveal",
+    "value": "clip-path 1000–1200ms + settle 1.6s",
+    "purpose": "Fotos del hero, tarjetas y fincas."
+   },
+   {
+    "name": "words",
+    "value": "900ms, escalonado 90ms",
+    "purpose": "El h1 sube palabra por palabra."
+   },
+   {
+    "name": "cinta",
+    "value": "60s lineal infinito",
+    "purpose": "La cinta de inmuebles."
+   },
+   {
+    "name": "count",
+    "value": "1400ms ease-out cúbico",
+    "purpose": "Contadores."
+   },
+   {
+    "name": "parallax",
+    "value": "translateY ±9% por rAF",
+    "purpose": "La foto del hero."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "phone",
+    "value": "767px"
+   },
+   {
+    "name": "tablet",
+    "value": "1023px"
+   },
+   {
+    "name": "wide",
+    "value": "1240px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Botón WhatsApp",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "La acción primaria, el mismo nombre en toda la página.",
+   "html": "<a class=\"ds-btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Z\"/></svg>Escribir por WhatsApp</a>",
+   "css": ".ds-btn{display:inline-flex;align-items:center;gap:.55rem;min-height:52px;padding:0 1.35rem;background:#1D3F8C;color:#fff;font:600 1.0625rem 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em;text-decoration:none;border-radius:999px;transition:background 180ms,transform 180ms}.ds-btn:hover{background:#173478}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:3px solid #1D3F8C;outline-offset:3px}"
+  },
+  {
+   "name": "Botón oscuro",
+   "kind": "button",
+   "refersTo": "button-dark",
+   "description": "La acción de «Vender».",
+   "html": "<a class=\"ds-btn-dark\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Z\"/></svg>Escribir por WhatsApp</a>",
+   "css": ".ds-btn-dark{display:inline-flex;align-items:center;gap:.55rem;min-height:52px;padding:0 1.35rem;background:#0E0F12;color:#fff;font:600 1.0625rem 'Bricolage Grotesque',sans-serif;text-decoration:none;border-radius:999px;transition:background 180ms}.ds-btn-dark:hover{background:#2a2d33}"
+  },
+  {
+   "name": "Filtros",
+   "kind": "chip",
+   "refersTo": "filter-chip",
+   "description": "Filtros por zona y tipo; aria-pressed invierte.",
+   "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-chip\" aria-pressed=\"true\">Todos</button><button class=\"ds-chip\" aria-pressed=\"false\">Norte</button><button class=\"ds-chip\" aria-pressed=\"false\">Fincas</button></div>",
+   "css": ".ds-chip{min-height:44px;padding:0 1.1rem;border-radius:999px;background:#F2F3F1;border:0;color:#0E0F12;font:600 1rem 'Bricolage Grotesque',sans-serif;cursor:pointer;transition:background 180ms,color 180ms}.ds-chip:hover{background:#E3E5E1}.ds-chip[aria-pressed=true]{background:#0E0F12;color:#fff}.ds-chip:focus-visible{outline:3px solid #1D3F8C;outline-offset:3px}"
+  },
+  {
+   "name": "Tarjeta de inmueble",
+   "kind": "card",
+   "refersTo": "price-tag",
+   "description": "Foto a sangre con etiqueta de tipo y precio; nombre y datos debajo.",
+   "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-media\"><div class=\"ds-ph\"></div><span class=\"ds-tipo\">Apartamento</span><span class=\"ds-precio\">$520.000.000</span></div><div class=\"ds-cap\"><span class=\"ds-nombre\">Apartamento en El Chinguí</span><span class=\"ds-meta\">Envigado · 66 m² · 3 alc · 2 baños · 1 garaje</span></div></a>",
+   "css": ".ds-card{display:block;width:360px;text-decoration:none;color:#0E0F12;font-family:'Bricolage Grotesque',sans-serif}.ds-media{position:relative;aspect-ratio:4/3;overflow:clip;background:#F2F3F1}.ds-ph{position:absolute;inset:0;background:#D9DBD6;transition:transform 900ms cubic-bezier(.16,1,.3,1)}.ds-card:hover .ds-ph{transform:scale(1.05)}.ds-tipo{position:absolute;left:1rem;top:1rem;background:#0E0F12;color:#fff;padding:.35rem .65rem;font-size:.8125rem;font-weight:600;border-radius:999px}.ds-precio{position:absolute;left:1rem;bottom:1rem;background:#fff;padding:.55rem .85rem;font-weight:800;font-size:1.125rem;letter-spacing:-.03em;line-height:1}.ds-cap{display:grid;gap:.15rem;padding-top:.75rem}.ds-nombre{font-weight:700;font-size:1.125rem;letter-spacing:-.02em}.ds-meta{color:#4E545E;font-size:.9375rem}"
+  },
+  {
+   "name": "Navegación",
+   "kind": "nav",
+   "refersTo": "button-primary",
+   "description": "Barra blanca fija: nombre, enlaces con subrayado que crece, acción azul marino.",
+   "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">Habitar<span>Propiedad Raíz</span></a><a href=\"#\">Inmuebles</a><a href=\"#\">Mapa</a><a href=\"#\">Fincas</a><a class=\"ds-btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Z\"/></svg>Escribir por WhatsApp</a></nav>",
+   "css": ".ds-nav{display:flex;align-items:center;gap:1.5rem;padding:.9rem 2rem;background:#fff;color:#0E0F12;font:500 1rem 'Bricolage Grotesque',sans-serif}.ds-nav a{color:inherit;text-decoration:none;position:relative;min-height:44px;display:inline-flex;align-items:center}.ds-brand{font-weight:800;font-size:1.25rem;letter-spacing:-.03em}.ds-brand span{color:#4E545E;font-weight:500;margin-left:.4rem}.ds-nav a:not(.ds-brand):not(.ds-btn)::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:2px;background:#0E0F12;transform:scaleX(0);transform-origin:left;transition:transform 480ms cubic-bezier(.16,1,.3,1)}.ds-nav a:hover::after{transform:scaleX(1)}.ds-nav .ds-btn{margin-left:auto;display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:0 1.1rem;background:#1D3F8C;color:#fff;font-weight:600;border-radius:999px}"
+  },
+  {
+   "name": "Cotas del panel",
+   "kind": "custom",
+   "refersTo": "panel",
+   "description": "Los datos del inmueble en cuadrícula de dos columnas: valor grande, etiqueta pequeña.",
+   "html": "<div class=\"ds-cotas\"><div><span class=\"v\">66 m²</span><span class=\"k\">Área</span></div><div><span class=\"v\">3</span><span class=\"k\">Alcobas</span></div><div><span class=\"v\">2</span><span class=\"k\">Baños</span></div><div><span class=\"v\">Estrato 4</span><span class=\"k\">Estrato</span></div><div><span class=\"v\">$330.000</span><span class=\"k\">Administración al mes</span></div><div><span class=\"v\">9488635</span><span class=\"k\">Código</span></div></div>",
+   "css": ".ds-cotas{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem 1.5rem;width:420px;font-family:'Bricolage Grotesque',sans-serif;color:#0E0F12}.ds-cotas div{display:grid;gap:.1rem}.ds-cotas .v{font-size:1.375rem;font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}.ds-cotas .k{color:#4E545E;font-size:.875rem}"
+  },
+  {
+   "name": "Marca del mapa",
+   "kind": "custom",
+   "refersTo": "filter-chip",
+   "description": "Marcador de topografía de 44 px sobre el cianotipo; azul marino cuando está activo.",
+   "html": "<div style=\"background:#1D3F8C;padding:12px;display:flex;gap:8px\"><button class=\"ds-marca\" aria-label=\"Inmueble\"><svg viewBox=\"0 0 22 22\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"11\" y1=\"0\" x2=\"11\" y2=\"6\"/><line x1=\"11\" y1=\"16\" x2=\"11\" y2=\"22\"/><line x1=\"0\" y1=\"11\" x2=\"6\" y2=\"11\"/><line x1=\"16\" y1=\"11\" x2=\"22\" y2=\"11\"/></svg></button><button class=\"ds-marca is-on\" aria-label=\"Inmueble activo\"><svg viewBox=\"0 0 22 22\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"11\" y1=\"0\" x2=\"11\" y2=\"6\"/><line x1=\"11\" y1=\"16\" x2=\"11\" y2=\"22\"/><line x1=\"0\" y1=\"11\" x2=\"6\" y2=\"11\"/><line x1=\"16\" y1=\"11\" x2=\"22\" y2=\"11\"/></svg></button></div>",
+   "css": ".ds-marca{width:44px;height:44px;display:grid;place-items:center;background:transparent;border:0;cursor:pointer;padding:0}.ds-marca svg{width:22px;height:22px;overflow:visible;transition:transform 480ms cubic-bezier(.16,1,.3,1)}.ds-marca circle{fill:#10265E;stroke:#F4F7FF;stroke-width:2.5}.ds-marca line{stroke:#F4F7FF;stroke-width:2.5}.ds-marca:hover svg{transform:scale(1.25)}.ds-marca.is-on circle{fill:#1D3F8C;stroke:#fff}.ds-marca.is-on line{stroke:#fff}.ds-marca.is-on svg{transform:scale(1.35)}"
+  }
+ ],
+ "narrative": {
+  "northStar": "La revista de inmuebles",
+  "overview": "Un portal inmobiliario actual de fondo blanco donde mandan las fotos de los inmuebles y los titulares enormes en negro: cada foto lleva impreso su precio, las fotos se pegan a tamaños desiguales como en una revista, y cada una abre un panel con la ficha completa y el WhatsApp ya armado. El mapa conserva el campo azul cianotipo como único bloque de color, y el pie es negro con el nombre a todo lo ancho.",
+  "keyCharacteristics": [
+   "Una familia variable, 800 muy apretada en titulares",
+   "Blanco y gris cálido; un azul marino solo en la acción",
+   "Píldora para lo que se pulsa, cuadrado para toda foto",
+   "Sin sombras en reposo, sin degradados, sin vidrio",
+   "Cuadrícula editorial 7/5, 4/4/4, 5/7 con el precio sobre la foto"
+  ],
+  "rules": [
+   {
+    "name": "La regla del azul marino",
+    "body": "El azul marino aparece en la acción de WhatsApp y en el punto activo del mapa; en nada más.",
+    "section": "colors"
+   },
+   {
+    "name": "La regla del bloque",
+    "body": "La página es blanca; el mapa es el único bloque de color y el pie el único negro.",
+    "section": "colors"
+   },
+   {
+    "name": "La regla de las dos líneas",
+    "body": "Ningún título pasa de dos líneas en escritorio.",
+    "section": "typography"
+   },
+   {
+    "name": "La regla del precio",
+    "body": "El precio siempre va en 800 apretado, con puntos de miles, sobre la foto en una etiqueta blanca.",
+    "section": "typography"
+   },
+   {
+    "name": "La regla del velo",
+    "body": "Un panel o menú que cubre la página se separa con un velo plano, nunca con desenfoque.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "Do dejar que las fotos manden: a sangre, a tamaños desiguales, con el precio encima",
+   "Do usar el azul marino solo en la acción de WhatsApp y el punto activo del mapa",
+   "Do separar secciones por cambio de campo o por espacio",
+   "Do mover con transform, opacity y clip-path, y apagar con prefers-reduced-motion",
+   "Do escribir cada dato como cifra 800 apretada con puntos de miles"
+  ],
+  "donts": [
+   "Don't usar degradados, vidrio ni sombras en reposo",
+   "Don't redondear fotos ni etiquetas de precio",
+   "Don't poner etiquetas pequeñas sobre los títulos, numeración 01/02/03 ni monoespaciada",
+   "Don't presentar los inmuebles como cuadrícula de tarjetas iguales con íconos",
+   "Don't volver al campo azul fuera del mapa"
+  ]
+ }
+}
