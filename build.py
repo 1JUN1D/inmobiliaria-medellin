@@ -8,8 +8,8 @@ L = json.load(open(ROOT / 'assets/data/inmuebles.json', encoding='utf-8'))
 FOTOS = json.load(open(ROOT / 'assets/data/fotos.json'))
 RIO = json.load(open(ROOT / 'assets/data/rio.json'))
 
-WA = '573012429142'
-TEL = '+57 301 242 9142'
+WA = '573003852496'
+TEL = '+57 300 385 2496'
 MAIL = 'habitarpropiedadraiz@gmail.com'
 IG = 'https://www.instagram.com/habitar_propiedadr/'
 SITE = 'https://habitarpropiedadraiz.dondeseria.com/'
@@ -185,7 +185,7 @@ faq = '\n'.join(f'<details class="pregunta"><summary>{e(q)}<svg viewBox="0 0 22 
 
 # ---------- JSON-LD ----------
 ld = {"@context": "https://schema.org", "@graph": [
-    {"@type": "RealEstateAgent", "@id": SITE + "#agencia", "name": "Habitar Propiedad Raíz", "url": SITE, "telephone": "+573012429142", "email": MAIL,
+    {"@type": "RealEstateAgent", "@id": SITE + "#agencia", "name": "Habitar Propiedad Raíz", "url": SITE, "telephone": "+573003852496", "email": MAIL,
      "address": {"@type": "PostalAddress", "addressLocality": "Medellín", "addressRegion": "Antioquia", "addressCountry": "CO"},
      "areaServed": ["Medellín", "Envigado", "Sabaneta", "Itagüí", "La Estrella", "Bello", "Copacabana", "Girardota", "Barbosa"], "sameAs": [IG]},
     {"@type": "ItemList", "name": "Inmuebles en venta", "itemListElement": [
@@ -357,7 +357,7 @@ page = f'''<!DOCTYPE html>
     <h2 class="rise">Escríbenos por un inmueble o para vender el tuyo.</h2>
     <div class="canales">
       <a class="btn" href="{WA_GEN}" target="_blank" rel="noopener">{ICON_WA}Escribir por WhatsApp</a>
-      <a href="tel:+573012429142" class="num">{TEL}</a>
+      <a href="tel:+573003852496" class="num">{TEL}</a>
       <a href="mailto:{MAIL}">{MAIL}</a>
       <a href="{IG}" target="_blank" rel="noopener">Instagram @habitar_propiedadr</a>
       <p class="ciudad">Medellín, Antioquia</p>
@@ -406,7 +406,7 @@ def footer_html(base, wa=None):
     <h2 class="rise">Escríbenos por un inmueble o para vender el tuyo.</h2>
     <div class="canales">
       <a class="btn" href="{wa}" target="_blank" rel="noopener">{ICON_WA}Escribir por WhatsApp</a>
-      <a href="tel:+573012429142" class="num">{TEL}</a>
+      <a href="tel:+573003852496" class="num">{TEL}</a>
       <a href="mailto:{MAIL}">{MAIL}</a>
       <a href="{IG}" target="_blank" rel="noopener">Instagram @habitar_propiedadr</a>
       <p class="ciudad">Medellín, Antioquia</p>
@@ -504,7 +504,7 @@ def detail_page(r):
 </section>'''
     ld = {"@context": "https://schema.org", "@type": "Offer", "name": r['nombre'], "url": SITE + r['page'], "price": r['precio'], "priceCurrency": "COP",
           "image": [SITE + f'assets/img/inmuebles/{r["code"]}_{cover}_900.webp'],
-          "seller": {"@type": "RealEstateAgent", "name": "Habitar Propiedad Raíz", "telephone": "+573012429142", "url": SITE},
+          "seller": {"@type": "RealEstateAgent", "name": "Habitar Propiedad Raíz", "telephone": "+573003852496", "url": SITE},
           "itemOffered": {"@type": {"apartamento": "Apartment", "casa": "House", "finca": "House"}[r['tipo']], "name": r['nombre'],
                           "address": {"@type": "PostalAddress", "addressLocality": r['ciudad'], "addressRegion": "Antioquia", "addressCountry": "CO"},
                           "floorSize": {"@type": "QuantitativeValue", "value": r['area'], "unitCode": "MTK"}, "numberOfRooms": r['alcobas'], "numberOfBathroomsTotal": r['banos'],

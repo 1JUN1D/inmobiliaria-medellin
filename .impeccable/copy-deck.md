@@ -63,11 +63,11 @@ H2: Contacto
 Frase (12–18 palabras): Escríbenos por el inmueble que te interesa, por una finca que no esté aquí o para vender el tuyo.
 Pregunta: ¿Prefieres otro canal?
 Links: habitarpropiedadraiz@gmail.com · Instagram @habitar_propiedadr
-Línea: Medellín, Antioquia · Respondemos por WhatsApp al +57 301 242 9142
+Línea: Medellín, Antioquia · Respondemos por WhatsApp al +57 300 385 2496
 
 ## Footer
 Wordmark a todo lo ancho: Habitar
-Lugares/contacto (32–36px): +57 301 242 9142 · habitarpropiedadraiz@gmail.com · Medellín, Antioquia
+Lugares/contacto (32–36px): +57 300 385 2496 · habitarpropiedadraiz@gmail.com · Medellín, Antioquia
 Columnas: Secciones (Plano, Inmuebles, Fincas, Preguntas, Contacto) · Municipios (Medellín, Envigado, Sabaneta, Itagüí, La Estrella, Bello, Copacabana, Girardota, Barbosa) · Redes (Instagram, Facebook, YouTube)
 Legal: © 2026 Habitar Propiedad Raíz · Fotos de los inmuebles: Habitar Propiedad Raíz · Mapa: © OpenStreetMap, © CARTO · Políticas de privacidad
 Arriba: Volver arriba

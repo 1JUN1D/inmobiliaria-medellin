@@ -12,7 +12,7 @@
 9. La «vista panorámica» que repiten las fichas: pisos 13, 15, 21, 24, 25; el valle visto desde una torre o desde la loma (Escobero, Pan de Azúcar).
 10. Las fincas: Girardota y Barbosa, «de descanso y producción», árboles frutales, kiosko, 10 garajes, la montaña. El fin de semana antioqueño.
 11. La nota humana del asesor: «este no tiene parqueadero, pero está muy bien ubicado, primer piso como para personas con movilidad reducida, no paga administración y es muy amplio».
-12. Contacto: +57 301 242 9142, habitarpropiedadraiz@gmail.com, @habitar_propiedadr. Sin oficina publicada, sin horarios.
+12. Contacto: +57 300 385 2496, habitarpropiedadraiz@gmail.com, @habitar_propiedadr. Sin oficina publicada, sin horarios.
 13. Materiales de Medellín: ladrillo a la vista, porcelanato, balcón, las torres de 25 pisos de Bello y Sabaneta, el verde de las laderas.
 
 ## Argumento (afirmación → prueba), orden = orden de la página

@@ -7,7 +7,7 @@ related_targets: []
 
 ## Scope
 
-Home page (index.html) de Habitar Propiedad Raíz, inmobiliaria en Medellín. Modo: Persuade. Público: compradores de vivienda en el Valle de Aburrá y familias que buscan finca, desde el celular; secundario: propietarios que quieren vender. Acción: escribir por WhatsApp (+57 301 242 9142) con el inmueble ya nombrado. Prueba: los 20 inmuebles reales con todos sus datos y fotos propias, y el mapa del valle con sus 20 puntos. No existen reseñas, cifras de trayectoria ni nombres de asesores.
+Home page (index.html) de Habitar Propiedad Raíz, inmobiliaria en Medellín. Modo: Persuade. Público: compradores de vivienda en el Valle de Aburrá y familias que buscan finca, desde el celular; secundario: propietarios que quieren vender. Acción: escribir por WhatsApp (+57 300 385 2496) con el inmueble ya nombrado. Prueba: los 20 inmuebles reales con todos sus datos y fotos propias, y el mapa del valle con sus 20 puntos. No existen reseñas, cifras de trayectoria ni nombres de asesores.
 
 ## Direction contract (v2, mundo de reemplazo pedido por el usuario tras rechazar el «plano a escala»: «claro, fotos grandes, muy actual, con mucho movimiento»)
 

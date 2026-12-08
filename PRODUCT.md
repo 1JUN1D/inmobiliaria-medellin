@@ -27,7 +27,7 @@ Un grupo de asesores de Medellín que vende en todo el Valle de Aburrá y los mu
 - Los inmuebles viven en Wasi (códigos como 9488635); cada ficha tiene fotos, dirección, coordenadas, características internas y externas, piso y administración.
 - El asesor manda por WhatsApp una lista con el formato: título, «Precio de venta», M2, alcobas, baños, garajes, estrato, enlace.
 - Todo precio en pesos colombianos (COP), con puntos de miles. El estrato (1–6 o Rural) y la cuota de administración mensual son datos que el comprador colombiano espera ver.
-- Contacto real: WhatsApp/celular +57 301 242 9142, correo habitarpropiedadraiz@gmail.com, Instagram @habitar_propiedadr, Facebook y YouTube. Ubicación: Medellín, Antioquia. No hay dirección de oficina ni horarios publicados.
+- Contacto real: WhatsApp/celular +57 300 385 2496, correo habitarpropiedadraiz@gmail.com, Instagram @habitar_propiedadr, Facebook y YouTube. Ubicación: Medellín, Antioquia. No hay dirección de oficina ni horarios publicados.
 
 ## Capabilities and Constraints
 
