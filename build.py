@@ -619,9 +619,226 @@ for _r in L:
 print('detalle:', len(L), 'páginas en inmuebles/')
 
 
+# ---------- landings para Google Ads (una por grupo de anuncios) ----------
+# Convención del proyecto: nunca index.html como destino de anuncios; una landing por grupo;
+# toda conversión pasa por contactoWhatsApp() (sin enlaces wa.me directos en la landing).
+ADS_ID = 'AW-17870251985'            # ID de la cuenta de Google Ads
+ADS_CONV = 'AW-17870251985/TVtECOeT8MgdENHPmclC'  # etiqueta de la conversión "Clic a WhatsApp"
+
+def _codes(pred): return [r['code'] for r in sorted(L, key=lambda r: -r['precio']) if pred(r)]
+APTOS = _codes(lambda r: r['tipo'] == 'apartamento')
+DUPLEX = ['10315278', '10115051', '9298118']
+LANDINGS = [
+ dict(file='apartamentos-en-venta-medellin.html', grupo='G1',
+      h1='Apartamentos en venta en Medellín y el Valle de Aburrá',
+      title='Apartamentos en venta en Medellín | Habitar Propiedad Raíz',
+      desc='15 apartamentos en venta en Medellín, Envigado, Sabaneta, Bello, Itagüí y La Estrella, desde $285 millones, con precio, área, estrato y administración. Escríbenos por WhatsApp.',
+      lead='Quince apartamentos con precio real, área, alcobas, estrato y cuota de administración, en Medellín y en los municipios del valle. Toca uno, mira sus fotos y escríbenos por el que te guste.',
+      codes=APTOS, hero=('10608781', 4, 'Sala del apartamento en Laureles, Medellín'),
+      wa='Hola, vi los apartamentos en venta en la web de Habitar y quiero que me ayuden a encontrar uno.',
+      otro='Hola, busco apartamento en venta en Medellín o el Valle de Aburrá y quiero que un asesor de Habitar me muestre opciones.',
+      faq=[0, 3, 2, 5]),
+ dict(file='casas-en-venta-medellin.html', grupo='G2',
+      h1='Casas en venta en Medellín y el Valle de Aburrá',
+      title='Casas en venta en Medellín | Habitar Propiedad Raíz',
+      desc='Casas y dúplex en venta en Medellín, Copacabana, Envigado y Sabaneta con precio, área, alcobas y estrato. Casa unifamiliar en Santa Mónica, casa lote en Copacabana y tres dúplex. WhatsApp directo con el asesor.',
+      lead='Una casa unifamiliar reformada en Santa Mónica, una casa lote en Copacabana para construir en altura y tres dúplex en el sur del valle que compiten con cualquier casa. Precio, área y estrato a la vista.',
+      codes=['10532518', '9792189'] + DUPLEX, hero=('10532518', 0, 'Casa unifamiliar en Santa Mónica, Medellín'),
+      wa='Hola, vi las casas en venta en la web de Habitar y quiero más información.',
+      otro='Hola, busco casa en venta en Medellín o el Valle de Aburrá y quiero que un asesor de Habitar me muestre opciones.',
+      faq=[0, 3, 4, 5]),
+ dict(file='fincas-en-venta-cerca-a-medellin.html', grupo='G3',
+      h1='Fincas y casas campestres en venta cerca a Medellín',
+      title='Fincas en venta cerca a Medellín: Girardota y Barbosa | Habitar Propiedad Raíz',
+      desc='Fincas en venta a menos de una hora de Medellín: 11.100 m² en Barbosa, 3.500 m² y 1.000 m² en Girardota, y casa lote en Copacabana. Precio, tierra, alcobas y garajes. Escríbenos por WhatsApp.',
+      lead='Tierra de verdad en el norte del Valle de Aburrá: de 1.000 a 11.100 metros cuadrados, con frutales, quebrada, lago y kiosko, a menos de una hora del centro de Medellín.',
+      codes=['8278105', '10305123', '8045865', '9792189'], hero=('8278105', 1, 'Finca en la vereda Popalito, Barbosa'),
+      wa='Hola, vi las fincas en venta en la web de Habitar y quiero más información.',
+      otro='Hola, busco finca o casa campestre en venta cerca a Medellín y quiero que un asesor de Habitar me muestre opciones.',
+      faq=[0, 1, 4, 5]),
+ dict(file='apartamentos-en-venta-laureles-calasanz-medellin.html', grupo='G4',
+      h1='Apartamentos en venta en Laureles, Calasanz y el occidente de Medellín',
+      title='Apartamentos en venta en Laureles y Calasanz, Medellín | Habitar Propiedad Raíz',
+      desc='Apartamentos en venta en Laureles, Las Acacias, Cuarta Brigada y Calasanz, casa en Santa Mónica y tres dúplex en Envigado y Sabaneta. Precio, área, estrato y administración. WhatsApp directo con el asesor.',
+      lead='Laureles, Las Acacias, Cuarta Brigada y Calasanz: el occidente de Medellín que se camina. Y para quien busca dos niveles, tres dúplex en Envigado y Sabaneta, uno de ellos para estrenar.',
+      codes=['10020124', '10608781', '10417405', '10281070', '10532518'] + DUPLEX, hero=('10020124', 2, 'Apartamento en Las Acacias, Laureles, Medellín'),
+      wa='Hola, vi los apartamentos en venta en Laureles y Calasanz en la web de Habitar y quiero más información.',
+      otro='Hola, busco apartamento en venta en Laureles, Calasanz o el occidente de Medellín y quiero que un asesor de Habitar me muestre opciones.',
+      faq=[0, 2, 3, 4]),
+ dict(file='inmuebles-en-venta-medellin.html', grupo='G7',
+      h1='Inmuebles en venta en Medellín y el Valle de Aburrá',
+      title='Inmuebles en venta en Medellín: apartamentos, casas y fincas | Habitar Propiedad Raíz',
+      desc='Veinte propiedades en venta en Medellín, Envigado, Sabaneta, Itagüí, La Estrella, Bello, Copacabana, Girardota y Barbosa, desde $285 millones. Precio, área, estrato y administración. Escríbenos por WhatsApp.',
+      lead='Apartamentos, casas y fincas de Barbosa a La Estrella, desde $285 millones, publicados con precio real, área, alcobas, estrato y administración. Habitar vende en todo el valle y te acompaña hasta la escritura.',
+      codes=[r['code'] for r in sorted(L, key=lambda r: -r['precio'])], hero=('10315278', 5, 'Balcón del dúplex en Aves María, Sabaneta, con vista al Valle de Aburrá'),
+      wa='Hola, vi los inmuebles en venta en la web de Habitar y quiero que me ayuden a encontrar el mío.',
+      otro='Hola, busco vivienda en venta en Medellín o el Valle de Aburrá y quiero que un asesor de Habitar me muestre opciones.',
+      faq=[0, 3, 4, 5]),
+]
+
+CONV_JS = f'''<!-- Google Ads · etiqueta global y conversión "Clic a WhatsApp" (todos los botones [data-wa]) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={ADS_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{ADS_ID}');</script>
+<script>
+window.WA_CONV = '{ADS_CONV}';
+function contactoWhatsApp(url) {{
+  var hecho = false;
+  function ir() {{ if (hecho) return; hecho = true; window.location.href = url; }}
+  if (typeof gtag === 'function' && !/X{{4}}/.test(window.WA_CONV)) {{
+    gtag('event', 'conversion', {{ send_to: window.WA_CONV, event_callback: ir }});
+    setTimeout(ir, 800);
+  }} else {{ ir(); }}
+  return false;
+}}
+document.addEventListener('click', function (ev) {{
+  var a = ev.target.closest('[data-wa]'); if (!a) return;
+  ev.preventDefault(); contactoWhatsApp(a.getAttribute('data-wa'));
+}});
+</script>'''
+
+def _wa_attr(url):
+    return f'href="#contacto" data-wa="{url}"'
+
+def _sin_wa_directo(html_str, url):
+    """Convierte los botones de WhatsApp del nav/pie en botones rastreados."""
+    return html_str.replace(f'href="{url}" target="_blank" rel="noopener"', _wa_attr(url))
+
+def landing_page(ld_):
+    global BASE
+    BASE = ''
+    rs = [by[c] for c in ld_['codes']]
+    n = len(rs)
+    hc, hi, halt = ld_['hero']
+    hr = by[hc]
+    wa_l = wa(ld_['wa']); wa_o = wa(ld_['otro'])
+    cards_l = ''.join(card(i, r) for i, r in enumerate(rs))
+    sub = [m for m in mapdata if m['code'] in ld_['codes']]
+    faq_l = '\n'.join(f'<details class="pregunta"><summary>{e(FAQ[i][0])}<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16"/></svg></summary><p>{e(FAQ[i][1])}</p></details>' for i in ld_['faq'])
+    munis = []
+    for r in rs:
+        if r['ciudad'] not in munis: munis.append(r['ciudad'])
+    pmin = min(r['precio'] for r in rs); pmax = max(r['precio'] for r in rs)
+    url = SITE + ld_['file']
+    ldj = {"@context": "https://schema.org", "@graph": [
+        {"@type": "RealEstateAgent", "@id": SITE + "#agencia", "name": "Habitar Propiedad Raíz", "url": SITE, "telephone": "+573003852496", "email": MAIL,
+         "address": {"@type": "PostalAddress", "addressLocality": "Medellín", "addressRegion": "Antioquia", "addressCountry": "CO"}, "sameAs": [IG]},
+        {"@type": "ItemList", "name": ld_['h1'], "url": url, "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": {"@type": "Offer", "name": r['nombre'], "url": SITE + r['page'], "price": r['precio'], "priceCurrency": "COP",
+             "itemOffered": {"@type": "Residence", "name": r['nombre'], "address": {"@type": "PostalAddress", "addressLocality": r['ciudad'], "addressRegion": "Antioquia", "addressCountry": "CO"}}}} for i, r in enumerate(rs)]}]}
+    nav = _sin_wa_directo(nav_html(''), WA_GEN).replace(f'data-wa="{WA_GEN}"', f'data-wa="{wa_l}"')
+    pie = re.sub(r' data-muni="[^"]*"', '', _sin_wa_directo(footer_html('', wa_l), wa_l))
+    page = f'''<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(ld_['title'])}</title>
+<meta name="description" content="{e(ld_['desc'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(ld_['h1'])} | Habitar Propiedad Raíz">
+<meta property="og:description" content="{e(ld_['desc'])}">
+<meta property="og:image" content="{SITE}assets/img/inmuebles/{hc}_{hi}_900.webp">
+<meta property="og:locale" content="es_CO">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/BricolageGrotesque-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" href="assets/img/inmuebles/{hc}_{hi}_900.webp" as="image" fetchpriority="high">
+<script type="application/ld+json">{json.dumps(ldj, ensure_ascii=False)}</script>
+<script>document.documentElement.classList.add('js')</script>
+{CONV_JS}
+</head>
+<body class="detalle landing">
+<a class="skip" href="#inmuebles">Ir a los inmuebles</a>
+{nav}
+
+<main>
+<header class="det-head wrap">
+  <p class="miga"><a href="index.html">Inicio</a> <span>/</span> <a href="index.html#inmuebles">Inmuebles en venta</a></p>
+  <div class="det-top">
+    <h1>{e(ld_['h1'])}</h1>
+    <div class="det-side">
+      <p class="det-precio num">{n} inmuebles</p>
+      <p class="det-meta">{e(ld_['lead'])}</p>
+      <a class="btn" {_wa_attr(wa_l)}>{ICON_WA}Escribir por WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero-photo" id="hero-photo">
+  {img(hc, hi, sizes='100vw', alt=halt, loading='', prio='high')}
+  <a class="hero-tag" href="{hr['page']}">
+    <span class="precio num">{cop(hr['precio'])}</span><span class="nombre">{e(hr['nombre'])}</span><span class="meta">{e(hr['ciudad'])} · {datos_cortos(hr)}</span><span class="ver">Ver inmueble<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+  </a>
+</div>
+<div class="hero-facts">
+  <div class="rise"><span class="n num" data-count="{n}">{n}</span><span class="l">inmuebles en venta</span></div>
+  <div class="rise" data-d="1"><span class="n num" data-count="{len(munis)}">{len(munis)}</span><span class="l">{'municipio' if len(munis) == 1 else 'municipios'} del Valle de Aburrá</span></div>
+  <div class="rise" data-d="2"><span class="n num">{cop(pmin)[:-8]} mill.</span><span class="l">el más económico</span></div>
+  <div class="rise" data-d="3"><span class="n num">{cop(pmax)[:-8]} mill.</span><span class="l">el más alto</span></div>
+</div>
+
+<section class="catalogo wrap" id="inmuebles" aria-labelledby="h-inm">
+  <div class="catalogo-head">
+    <h2 id="h-inm" class="t-h2 rise">Con precio, área y estrato</h2>
+    <p class="t-lead">Toca un inmueble para ver todas sus fotos, sus datos y escribirle al asesor por ese inmueble en concreto.</p>
+  </div>
+  <div class="cards" id="cards">{cards_l}</div>
+</section>
+
+<section class="mapa wrap" id="plano" aria-labelledby="h-plano">
+  <div class="grid">
+    <div class="mapa-aside">
+      <h2 id="h-plano" class="rise">Dónde quedan</h2>
+      <p class="mapa-note">{n} {'punto' if n == 1 else 'puntos'} en el plano del valle. Toca uno para ver su ficha.</p>
+      <aside class="mapa-ficha" id="mapa-ficha" aria-live="polite"><p class="mapa-ficha-empty">Toca un punto del plano para ver el inmueble.</p></aside>
+      <a class="btn" {_wa_attr(wa_l)}>{ICON_WA}Escribir por WhatsApp</a>
+    </div>
+    <div class="mapa-stage">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cianotipo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.886 0 0 0 0.114  0 0.753 0 0 0.247  0 0 0.451 0 0.549  0 0 0 1 0"/></filter></svg>
+      <div id="map" role="region" aria-label="Plano con los inmuebles de esta página"></div>
+      <p class="map-fallback" id="map-fallback">El plano se carga con JavaScript. Arriba está la lista completa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="vender wrap" id="otro" aria-labelledby="h-otro">
+  <h2 id="h-otro" class="rise">¿Buscas algo distinto?</h2>
+  <div class="vender-row">
+    <p class="t-lead">Habitar publica cerca de 400 inmuebles en Antioquia. Cuéntanos zona, presupuesto y cuántas alcobas necesitas, y un asesor te manda opciones por WhatsApp el mismo día.</p>
+    <a class="btn btn-dark" {_wa_attr(wa_o)}>{ICON_WA}Cuéntanos qué buscas</a>
+  </div>
+</section>
+
+<section class="preguntas wrap" id="preguntas" aria-labelledby="h-faq">
+  <div class="grid">
+    <h2 id="h-faq" class="t-h2 rise">Preguntas que nos hacen</h2>
+    <div class="preguntas-list">{faq_l}</div>
+  </div>
+</section>
+</main>
+
+{pie}
+<div class="wa-bar" id="wa-bar"><span>Habitar</span><a class="btn" {_wa_attr(wa_l)}>{ICON_WA}Escribir por WhatsApp</a></div>
+
+<script>window.INMUEBLES = {json.dumps(sub, ensure_ascii=False)};</script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
+'''
+    (ROOT / ld_['file']).write_text(page, encoding='utf-8')
+    return page
+
+for _l in LANDINGS:
+    landing_page(_l)
+print('landings:', len(LANDINGS), 'páginas en la raíz')
+
+
 # ---------- sitemap y robots ----------
-_hoy = '2026-12-08'
-_urls = [SITE] + [SITE + r['page'] for r in L]
+_hoy = '2026-12-09'
+_urls = [SITE] + [SITE + l['file'] for l in LANDINGS] + [SITE + r['page'] for r in L]
 with open('sitemap.xml', 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in _urls:
