@@ -32,6 +32,38 @@ def wa_inm(r):
 WA_GEN = wa('Hola, vi la web de Habitar Propiedad Raíz y quiero información sobre inmuebles en venta.')
 WA_VENDER = wa('Hola, quiero vender o permutar mi inmueble y me gustaría hablar con un asesor de Habitar.')
 
+# ---------- Google Ads: conversión 'Clic a WhatsApp' en TODO el sitio (índice, fichas y landings) ----------
+ADS_ID = 'AW-17870251985'            # ID de la cuenta de Google Ads
+ADS_CONV = 'AW-17870251985/TVtECOeT8MgdENHPmclC'  # etiqueta de la conversión "Clic a WhatsApp"
+
+CONV_JS = f'''<!-- Google Ads · etiqueta global y conversión "Clic a WhatsApp" (todos los botones [data-wa]) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={ADS_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{ADS_ID}');</script>
+<script>
+window.WA_CONV = '{ADS_CONV}';
+function contactoWhatsApp(url) {{
+  var hecho = false;
+  function ir() {{ if (hecho) return; hecho = true; window.location.href = url; }}
+  if (typeof gtag === 'function' && !/X{{4}}/.test(window.WA_CONV)) {{
+    gtag('event', 'conversion', {{ send_to: window.WA_CONV, event_callback: ir }});
+    setTimeout(ir, 800);
+  }} else {{ ir(); }}
+  return false;
+}}
+document.addEventListener('click', function (ev) {{
+  var a = ev.target.closest('[data-wa]'); if (!a) return;
+  ev.preventDefault(); contactoWhatsApp(a.getAttribute('data-wa'));
+}});
+</script>'''
+
+def _wa_attr(url):
+    return f'href="#contacto" data-wa="{url}"'
+
+def _sin_wa_directo(html_str, url):
+    """Convierte los botones de WhatsApp del nav/pie en botones rastreados."""
+    return html_str.replace(f'href="{url}" target="_blank" rel="noopener"', _wa_attr(url))
+
+
 ICON_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8Zm-3.3 4.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.3 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.6.1a6.7 6.7 0 0 1-3.4-3c-.2-.3 0-.5.2-.7l.5-.6.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6Z"/></svg>'
 
 BASE = ''
@@ -239,6 +271,7 @@ page = f'''<!DOCTYPE html>
 <link rel="preload" href="assets/img/inmuebles/10315278_5_900.webp" as="image" fetchpriority="high">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script>document.documentElement.classList.add('js')</script>
+{CONV_JS}
 </head>
 <body>
 <a class="skip" href="#inmuebles">Ir a los inmuebles</a>
@@ -385,6 +418,7 @@ page = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
+page = _sin_wa_directo(_sin_wa_directo(page, WA_GEN), WA_VENDER)
 (ROOT / 'index.html').write_text(page, encoding='utf-8')
 print('index.html', len(page), 'bytes')
 
@@ -537,6 +571,7 @@ def detail_page(r):
 <link rel="stylesheet" href="../assets/css/site.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script>document.documentElement.classList.add('js')</script>
+{CONV_JS}
 </head>
 <body class="detalle">
 <a class="skip" href="#datos">Ir a los datos</a>
@@ -611,6 +646,7 @@ def detail_page(r):
 </body>
 </html>
 '''
+    page = _sin_wa_directo(_sin_wa_directo(page, wa_inm(r)), WA_GEN)
     (ROOT / r['page']).write_text(page, encoding='utf-8')
     BASE = ''
 
@@ -622,9 +658,6 @@ print('detalle:', len(L), 'páginas en inmuebles/')
 # ---------- landings para Google Ads (una por grupo de anuncios) ----------
 # Convención del proyecto: nunca index.html como destino de anuncios; una landing por grupo;
 # toda conversión pasa por contactoWhatsApp() (sin enlaces wa.me directos en la landing).
-ADS_ID = 'AW-17870251985'            # ID de la cuenta de Google Ads
-ADS_CONV = 'AW-17870251985/TVtECOeT8MgdENHPmclC'  # etiqueta de la conversión "Clic a WhatsApp"
-
 def _codes(pred): return [r['code'] for r in sorted(L, key=lambda r: -r['precio']) if pred(r)]
 APTOS = _codes(lambda r: r['tipo'] == 'apartamento')
 DUPLEX = ['10315278', '10115051', '9298118']
@@ -675,33 +708,6 @@ LANDINGS = [
       otro='Hola, busco vivienda en venta en Medellín o el Valle de Aburrá y quiero que un asesor de Habitar me muestre opciones.',
       faq=[0, 3, 4, 5]),
 ]
-
-CONV_JS = f'''<!-- Google Ads · etiqueta global y conversión "Clic a WhatsApp" (todos los botones [data-wa]) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={ADS_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{ADS_ID}');</script>
-<script>
-window.WA_CONV = '{ADS_CONV}';
-function contactoWhatsApp(url) {{
-  var hecho = false;
-  function ir() {{ if (hecho) return; hecho = true; window.location.href = url; }}
-  if (typeof gtag === 'function' && !/X{{4}}/.test(window.WA_CONV)) {{
-    gtag('event', 'conversion', {{ send_to: window.WA_CONV, event_callback: ir }});
-    setTimeout(ir, 800);
-  }} else {{ ir(); }}
-  return false;
-}}
-document.addEventListener('click', function (ev) {{
-  var a = ev.target.closest('[data-wa]'); if (!a) return;
-  ev.preventDefault(); contactoWhatsApp(a.getAttribute('data-wa'));
-}});
-</script>'''
-
-def _wa_attr(url):
-    return f'href="#contacto" data-wa="{url}"'
-
-def _sin_wa_directo(html_str, url):
-    """Convierte los botones de WhatsApp del nav/pie en botones rastreados."""
-    return html_str.replace(f'href="{url}" target="_blank" rel="noopener"', _wa_attr(url))
 
 def landing_page(ld_):
     global BASE
